@@ -1,4 +1,4 @@
-package folders.entities;
+package folders.layers.entities;
 
 import lombok.Data;
 import org.springframework.data.annotation.Id;

@@ -2,7 +2,7 @@ package folders.layers.services;
 
 import folders.Dtos.UserDto.NewUserDto;
 import folders.Dtos.UserDto.UserDto;
-import folders.entities.UserEntity;
+import folders.layers.entities.UserEntity;
 import folders.layers.repositories.UserRepository;
 import folders.utilitiesConfigrations.utils.RunTimeExceptionManager;
 import lombok.RequiredArgsConstructor;

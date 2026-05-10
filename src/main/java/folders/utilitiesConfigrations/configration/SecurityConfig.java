@@ -1,6 +1,6 @@
 package folders.utilitiesConfigrations.configration;
 
-import folders.entities.UserEntity;
+import folders.layers.entities.UserEntity;
 import folders.layers.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;

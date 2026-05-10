@@ -1,13 +1,12 @@
 package folders.layers.controllers;
 
 import folders.Dtos.BlogDto.BlogDto;
-import folders.entities.BlogsEntity;
+import folders.layers.entities.BlogsEntity;
 import folders.layers.services.BlogsService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @AllArgsConstructor
 @RestController
@@ -17,7 +16,7 @@ public class BlogsController {
 
 
     @GetMapping("/{username}")
-    public List<Optional<BlogsEntity>> fetchAllBlogs(@PathVariable String username) {
+    public List<BlogsEntity> fetchAllBlogs(@PathVariable String username) {
         return blogsService.allBlogOfUser(username);
     }
 

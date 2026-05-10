@@ -1,8 +1,8 @@
 package folders.layers.services;
 
 import folders.Dtos.BlogDto.BlogDto;
-import folders.entities.BlogsEntity;
-import folders.entities.UserEntity;
+import folders.layers.entities.BlogsEntity;
+import folders.layers.entities.UserEntity;
 import folders.layers.repositories.BlogsRepository;
 import folders.layers.repositories.UserRepository;
 import folders.utilitiesConfigrations.utils.RunTimeExceptionManager;
@@ -10,7 +10,6 @@ import lombok.AllArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,16 +20,12 @@ public class BlogsService {
     private final UserRepository user;
     private final ModelMapper modelMapper;
 
-    public List<Optional<BlogsEntity>> allBlogOfUser(String username) {
+    public List<BlogsEntity> allBlogOfUser(String username) {
         UserEntity userByUsername = user.findUserByUsername(username);
         if (userByUsername == null) throw new RunTimeExceptionManager("USER NOT FOUND PLEASE CHECK USERNAME");
         List<String> blogsId = userByUsername.getBlogsId();
-        List<Optional<BlogsEntity>> allblogOfUser = new ArrayList<>();
-        for (String id : blogsId) {
-            Optional<BlogsEntity> byId = blogsRepository.findById(id);
-            allblogOfUser.add(byId);
-        }
-        return allblogOfUser;
+        List<BlogsEntity> allById = blogsRepository.findAllById(blogsId);
+        return allById;
     }
 
 

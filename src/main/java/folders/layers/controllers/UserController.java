@@ -3,7 +3,7 @@ package folders.layers.controllers;
 
 import folders.Dtos.UserDto.NewUserDto;
 import folders.Dtos.UserDto.UserDto;
-import folders.entities.UserEntity;
+import folders.layers.entities.UserEntity;
 import folders.layers.services.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

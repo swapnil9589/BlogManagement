@@ -5,21 +5,21 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 @Service
-public class RedisServicImpl{
+public class RedisServic {
 
     @Autowired
-    private RedisTemplate<String, String> redisConfigHere;
+    private RedisTemplate<String, String> redisTemplate;
 
     public void setValue(String key, String value) {
-        redisConfigHere.opsForValue().set(key, value);
+        redisTemplate.opsForValue().set(key, value);
     }
 
     public String getValue(String key) {
-        return redisConfigHere.opsForValue().get(key);
+        return redisTemplate.opsForValue().get(key);
     }
 
     public boolean deleteValue(String key) {
-        redisConfigHere
+        redisTemplate
                 .delete(key);
         return true;
     }

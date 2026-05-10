@@ -1,6 +1,6 @@
 package folders.layers.repositories;
 
-import folders.entities.UserEntity;
+import folders.layers.entities.UserEntity;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
