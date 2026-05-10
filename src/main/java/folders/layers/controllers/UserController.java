@@ -1,11 +1,13 @@
-package folders.controllers;
+package folders.layers.controllers;
 
+
+import folders.Dtos.UserDto.NewUserDto;
+import folders.Dtos.UserDto.UserDto;
 import folders.entities.UserEntity;
-import folders.services.UserService;
-import folders.utils.NewUserDto;
-import folders.utils.UserDto;
+import folders.layers.services.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,15 +20,18 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    @Value("%{blogDB}")
+    String dbvalue;
 
-    @GetMapping("/{username}")
+
+    @GetMapping("/username/{username}")
     public ResponseEntity<UserDto> getUserByUsername(@PathVariable String username) {
         return ResponseEntity.ok(userService.findByUsername(username));
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<String> signup(@RequestBody @Valid NewUserDto user) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.saveUserInDB(user));
+    public ResponseEntity<String> signUp(@RequestBody @Valid NewUserDto user) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.saveNewUserInDB(user));
     }
 
     @GetMapping
@@ -45,4 +50,5 @@ public class UserController {
         userService.updateUser(username, user);
         return true;
     }
+
 }

@@ -1,4 +1,4 @@
-package folders.utils;
+package folders.utilitiesConfigrations.utils;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

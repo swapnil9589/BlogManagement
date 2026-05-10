@@ -10,22 +10,24 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
-@Document
+@Document(collection = "Users")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserEntity {
+
     @Id
     private String id;
     @Indexed(unique = true)
     private String username;
     private String password;
     private String email;
-    private LocalDateTime CreatedAt;
-    private LocalDateTime UpdatedAt;
+    private Date CreatedAt;
+    private Date UpdatedAt;
     private List<String> blogsId = new ArrayList<>();
 
 }

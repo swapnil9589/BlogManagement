@@ -1,26 +1,49 @@
-package folders.services;
+package folders.layers.services;
 
+import folders.Dtos.UserDto.NewUserDto;
+import folders.Dtos.UserDto.UserDto;
 import folders.entities.UserEntity;
-import folders.repositories.UserRepository;
-import folders.utils.NewUserDto;
-import folders.utils.RunTimeExceptionManager;
-import folders.utils.UserDto;
+import folders.layers.repositories.UserRepository;
+import folders.utilitiesConfigrations.utils.RunTimeExceptionManager;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class UserService {
 
+
+    //dependencie Injection
     private final ModelMapper modelMapper;
     private final BCryptPasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
 
+    //New user save in DB
+    public String saveNewUserInDB(NewUserDto user) {
+        UserEntity existingUser = userRepository.findUserByUsername(user.getUsername());
+
+        if (existingUser != null) {
+            throw new RunTimeExceptionManager("USER ALREADY EXISTS");
+        }
+
+        UserEntity newUser = modelMapper.map(user, UserEntity.class);
+        newUser.setCreatedAt(new Date());
+        System.out.println(newUser.getCreatedAt());
+        newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
+
+        userRepository.save(newUser);
+        return "USER REGISTERED SUCCESSFULLY";
+    }
+
+
+    //Find user in DB
     public UserDto findByUsername(String username) {
         UserEntity dbUser = userRepository.findUserByUsername(username);
         if (dbUser == null) {
@@ -29,20 +52,8 @@ public class UserService {
         return modelMapper.map(dbUser, UserDto.class);
     }
 
-    public String saveUserInDB(NewUserDto user) {
-        UserEntity newUser = modelMapper.map(user, UserEntity.class);
-        UserEntity existingUser = userRepository.findUserByUsername(newUser.getUsername());
-        if (existingUser != null) {
-            throw new RunTimeExceptionManager("USER ALREADY EXISTS");
-        }
-        newUser.setCreatedAt(LocalDateTime.now());
-        newUser.setPassword(passwordEncoder.encode(newUser.getPassword()));
-
-        userRepository.save(newUser);
-        return "USER REGISTERED SUCCESSFULLY";
-    }
-
-    public String updateUser(String username, UserDto userDto) {
+    //Update User Details
+    public void updateUser(String username, UserDto userDto) {
         String usernam;
         UserEntity userByUsername = userRepository.findUserByUsername(username);
         if (userDto == null || userByUsername == null && userByUsername.getId().isEmpty()) {
@@ -51,10 +62,9 @@ public class UserService {
         userByUsername.setUsername(userDto.getUsername());
         userByUsername.setPassword(passwordEncoder.encode(userDto.getPassword()));
         userByUsername.setEmail(userDto.getEmail());
-        userByUsername.setUpdatedAt(LocalDateTime.now());
+        userByUsername.setUpdatedAt(new Date());
         UserEntity map = modelMapper.map(userDto, UserEntity.class);
         userRepository.save(map);
-        return "User Update Successfully";
     }
 
     public List<UserEntity> getAllUsers() {

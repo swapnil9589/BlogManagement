@@ -1,7 +1,8 @@
-package folders.controllers;
+package folders.layers.controllers;
 
+import folders.Dtos.BlogDto.BlogDto;
 import folders.entities.BlogsEntity;
-import folders.services.BlogsService;
+import folders.layers.services.BlogsService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,14 +21,16 @@ public class BlogsController {
         return blogsService.allBlogOfUser(username);
     }
 
-    @PostMapping("/{username}")
-    public boolean postBlog(@PathVariable String username, @RequestBody BlogsEntity blog) {
+    @PostMapping
+    public boolean postBlog(@RequestHeader String username, @RequestBody BlogDto blog) {
+
+        System.out.println("username is "+username+"    here");
         blogsService.postblog(username, blog);
         return true;
     }
 
     @GetMapping
-    public BlogsEntity findbyidBlog(@RequestParam String id) {
-        return blogsService.blogById(id);
+    public BlogsEntity findbyidBlog(@RequestParam String blogid) {
+        return blogsService.blogById(blogid);
     }
 }

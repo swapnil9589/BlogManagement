@@ -1,4 +1,4 @@
-package folders.configration;
+package folders.utilitiesConfigrations.configration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

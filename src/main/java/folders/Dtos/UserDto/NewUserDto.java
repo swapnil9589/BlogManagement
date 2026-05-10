@@ -1,4 +1,4 @@
-package folders.utils;
+package folders.Dtos.UserDto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 
 @Data
 @AllArgsConstructor
@@ -35,6 +35,6 @@ public class NewUserDto {
     @Email()
     private String email;
 
-    private LocalDateTime CreatedAt;
-    private LocalDateTime UpdatedAt;
+    private Date CreatedAt;
+    private Date UpdatedAt;
 }

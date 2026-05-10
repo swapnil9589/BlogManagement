@@ -1,4 +1,4 @@
-package folders.utils;
+package folders.Dtos.UserDto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
