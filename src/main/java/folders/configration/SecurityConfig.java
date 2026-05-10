@@ -1,8 +1,7 @@
-package Myproject.configration;
+package folders.configration;
 
-import Myproject.userentity.UserEntity;
-import Myproject.userrepo.UserRepo;
-import jakarta.annotation.PostConstruct;
+import folders.entities.UserEntity;
+import folders.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,7 +16,7 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
     @Autowired
-    private UserRepo users;
+    private UserRepository users;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -33,7 +32,7 @@ public class SecurityConfig {
     @Bean
     public UserDetailsService userDetailsService() {
         return username -> {
-            UserEntity dbuser = users.findUserByusername(username);
+            UserEntity dbuser = users.findUserByUsername(username);
             return User.withUsername(dbuser.getUsername()).password(dbuser.getPassword()).build();
         };
     }
