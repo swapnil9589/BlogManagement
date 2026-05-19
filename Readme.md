@@ -33,8 +33,8 @@ This repository is intended to showcase backend development skills for Java/Spri
 ## Project Structure
 
 ```text
-src/main/java/folders
-├── Application.java
+src/main/java/project
+├── project.Application.java
 ├── Dtos
 │   ├── BlogDto
 │   │   └── BlogDto.java
